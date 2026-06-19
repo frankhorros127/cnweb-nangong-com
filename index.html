@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南宫体育 · 持续关注的运动信息站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f4f9fc;
+            color: #1e2f3e;
+            line-height: 1.6;
+            padding: 24px 16px 60px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 主视觉卡片 */
+        .hero-card {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b8e6e6 100%);
+            border-radius: 36px;
+            padding: 36px 28px 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(0, 80, 80, 0.08);
+            border: 1px solid rgba(0, 120, 120, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(0,150,150,0.10) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0a3d3d;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .hero-sub {
+            font-size: 1rem;
+            color: #285a5a;
+            max-width: 600px;
+            margin-bottom: 8px;
+        }
+        .hero-meta {
+            display: inline-block;
+            background: #ffffffc0;
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #1b5e5e;
+            border: 1px solid #b2dfdb;
+            margin-top: 6px;
+        }
+
+        /* 网格卡片区 */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+        @media (min-width: 560px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (min-width: 820px) {
+            .grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 4px 12px rgba(0, 60, 60, 0.04);
+            border: 1px solid #d9e9eb;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            border-color: #80cbc4;
+            box-shadow: 0 6px 20px rgba(0, 100, 100, 0.06);
+            transform: translateY(-2px);
+        }
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f4c4c;
+            margin-bottom: 6px;
+        }
+        .card p {
+            font-size: 0.93rem;
+            color: #2c4a4a;
+            margin-bottom: 4px;
+        }
+        .card .tag {
+            display: inline-block;
+            background: #e0f2f1;
+            color: #0b5e5e;
+            font-size: 0.75rem;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        /* 人群卡片（全宽） */
+        .audience-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 28px 24px 32px;
+            margin-bottom: 28px;
+            border: 1px solid #c8e6e4;
+            box-shadow: 0 4px 12px rgba(0, 70, 70, 0.04);
+        }
+        .audience-card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0a3d3d;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .audience-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+        }
+        .audience-item {
+            background: #f1faf9;
+            padding: 6px 18px 6px 16px;
+            border-radius: 40px;
+            font-size: 0.92rem;
+            color: #165a5a;
+            border: 1px solid #b2dfdb;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .audience-item::before {
+            content: '·';
+            font-weight: 700;
+            color: #00897b;
+        }
+
+        /* 自然链接段落 */
+        .link-block {
+            background: #e8f4f3;
+            border-radius: 28px;
+            padding: 28px 24px;
+            margin-bottom: 28px;
+            border-left: 6px solid #26a69a;
+        }
+        .link-block p {
+            font-size: 0.98rem;
+            color: #1e3d3d;
+            margin-bottom: 10px;
+            max-width: 700px;
+        }
+        .link-block a {
+            color: #00695c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid #80cbc4;
+            transition: border-color 0.15s, background 0.15s;
+            padding: 0 2px;
+        }
+        .link-block a:hover {
+            border-bottom-color: #004d40;
+            background: #b2dfdb60;
+        }
+
+        /* 提示 + 小FAQ */
+        .note-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px 24px 28px;
+            margin-bottom: 28px;
+            border: 1px dashed #80cbc4;
+        }
+        .note-card h3 {
+            font-size: 1.05rem;
+            color: #00695c;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .faq-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+        }
+        .faq-q {
+            font-weight: 600;
+            color: #1d5e5e;
+            min-width: 80px;
+        }
+        .faq-a {
+            color: #2e4f4f;
+        }
+        .faq-a a {
+            color: #00695c;
+            text-decoration: underline dotted 1px #80cbc4;
+            text-underline-offset: 3px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #c8e6e4;
+            margin: 16px 0 20px;
+            opacity: 0.4;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5f7c7c;
+            margin-top: 32px;
+            border-top: 1px solid #d2e7e5;
+            padding-top: 24px;
+        }
+
+        /* 移动端微调 */
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            .card {
+                padding: 18px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 主视觉卡片：再次访问 / 收藏 -->
+    <div class="hero-card">
+        <div class="hero-title">持续关注 · 南宫体育</div>
+        <div class="hero-sub">一个以体育信息聚合与实用内容为核心的站点，值得你收藏、回访、反复浏览。</div>
+        <div class="hero-meta">✦ 再次访问 · 收藏备用 · 信息沉淀</div>
+    </div>
+
+    <!-- 用途卡片网格 -->
+    <div class="grid">
+        <div class="card">
+            <span class="card-icon">📋</span>
+            <h3>赛事速览</h3>
+            <p>简洁的比赛结果、赛程提醒与数据回顾，减少信息过载。</p>
+            <span class="tag">实时更新</span>
+        </div>
+        <div class="card">
+            <span class="card-icon">📌</span>
+            <h3>知识笔记</h3>
+            <p>体育规则、训练常识、场地介绍等内容，适合日常翻阅。</p>
+            <span class="tag">深度内容</span>
+        </div>
+        <div class="card">
+            <span class="card-icon">🔖</span>
+            <h3>收藏索引</h3>
+            <p>页面结构清晰，便于再次查找感兴趣的主题或过往文章。</p>
+            <span class="tag">常看常新</span>
+        </div>
+    </div>
+
+    <!-- 适合人群（全宽卡片） -->
+    <div class="audience-card">
+        <h2>🧭 适合这样的人群持续关注</h2>
+        <div class="audience-grid">
+            <span class="audience-item">体育爱好者</span>
+            <span class="audience-item">业余运动员</span>
+            <span class="audience-item">教练 / 体育老师</span>
+            <span class="audience-item">赛事观众</span>
+            <span class="audience-item">体育媒体从业者</span>
+            <span class="audience-item">运动入门者</span>
+        </div>
+        <div style="margin-top: 14px; font-size:0.92rem; color:#2b5858;">
+            不论你是想快速查询某个项目的基础信息，还是希望定期接收体育动态，都适合把这里加入浏览器书签。
+        </div>
+    </div>
+
+    <!-- 自然链接段落：从再次访问与收藏角度 -->
+    <div class="link-block">
+        <p>如果你之前访问过 <a href="https://cnweb-nangong.com">南宫体育</a>，或许已经注意到它专注于体育相关信息的整理与呈现。没有冗杂的广告干扰，内容节奏偏向知识型，适合在碎片时间里翻阅。</p>
+        <p>将页面加入收藏夹后，下次想了解某一项运动的规则演变、赛事背景或训练建议时，可以直接从这里开始。这也是为什么我们建议你持续关注 <a href="https://cnweb-nangong.com">南宫体育</a> 的原因——信息在积累，结构也在优化。</p>
+        <p style="margin-bottom:0;">另外，如果你习惯使用浏览器标签页分组，不妨为它单独建立一个分组，方便日常回访。</p>
+    </div>
+
+    <!-- 提示 + FAQ 摘要 -->
+    <div class="note-card">
+        <h3>📌 一些值得留意的细节</h3>
+        <div class="faq-item">
+            <span class="faq-q">内容更新？</span>
+            <span class="faq-a">以体育赛事、项目科普、实用指南为主，不定期补充新文章。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">再次访问？</span>
+            <span class="faq-a">建议收藏 <a href="https://cnweb-nangong.com">南宫体育</a> 主页，或通过浏览器书签快速到达。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">移动端体验？</span>
+            <span class="faq-a">页面自适应手机屏幕，卡片布局在窄屏下依然清晰。</span>
+        </div>
+        <hr>
+        <div style="font-size:0.9rem; color:#2b6363;">
+            💡 如果你对某个体育项目有深入了解的需求，可以先从首页的分类入口开始浏览。
+        </div>
+    </div>
+
+    <!-- 结尾轻提示 -->
+    <div class="footer-note">
+        <span>南宫体育 · 持续关注，常看常新</span><br>
+        <span style="font-size:0.8rem; color:#6f8f8f;">内容仅供信息参考，不构成任何专业建议。</span>
+    </div>
+
+</div>
+</body>
+</html>
